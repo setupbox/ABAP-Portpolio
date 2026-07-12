@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SAP ABAP Portfolio</title>
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b26; --line:#2a3242;
+    --txt:#dbe2ee; --dim:#7c8798; --key:#5aa9ff;
+    --mono:'D2Coding','Consolas','Menlo',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);
+    font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif;
+    line-height:1.65;padding:64px 24px;}
+  .wrap{max-width:760px;margin:0 auto}
+
+  .eyebrow{font-family:var(--mono);font-size:11px;color:var(--key);
+    letter-spacing:.14em;margin-bottom:16px}
+  h1{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px}
+  .lead{color:var(--dim);font-size:15px;max-width:52ch}
+
+  .facts{display:flex;flex-wrap:wrap;gap:26px;margin:28px 0 52px;
+    padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    font-size:13.5px}
+  .facts span{display:block;font-family:var(--mono);font-size:10.5px;
+    color:var(--dim);letter-spacing:.08em;margin-bottom:4px}
+
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim);
+    margin-bottom:16px}
+
+  a.card{display:block;background:var(--panel);border:1px solid var(--line);
+    border-radius:6px;padding:22px;margin-bottom:12px;text-decoration:none;color:inherit;
+    transition:border-color .15s, transform .15s}
+  a.card:hover, a.card:focus-visible{border-color:var(--key);transform:translateY(-1px)}
+  a.card:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+  .card .no{font-family:var(--mono);font-size:11px;color:var(--key);letter-spacing:.1em}
+  .card h3{font-size:17px;font-weight:600;margin:6px 0 6px}
+  .card p{font-size:13.5px;color:var(--dim)}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:12px}
+
+  .soon{background:transparent;border-style:dashed;opacity:.5}
+  .soon:hover{transform:none;border-color:var(--line)}
+
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+
+  @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">SAP ABAP · PROCESS INNOVATION</div>
+  <h1>SAP ABAP 개발 포트폴리오</h1>
+  <p class="lead">SAP 공통(SP/CM)모듈 운영과 ABAP 개발을 담당하며, 마스터 데이터와 전자결재 프로세스를 다룹니다. 3사 ERP 통합구축 프로젝트에 공통모듈 PI로 참여 중입니다.</p>
+
+  <div class="facts">
+    <div><span>도메인</span>SAP ERP / HANA 1709</div>
+    <div><span>영역</span>기준정보, 전자결재, 인터페이스</div>
+    <div><span>현재</span>3사 통합구축 공통모듈 PI</div>
+  </div>
+
+  <h2>PROJECTS</h2>
+
+  <a class="card" href="employee-master.html">
+    <div class="no">01</div>
+    <h3>해외주재원 겸직사번 결함 해결</h3>
+    <p>사번 단일키 구조로 인해 겸직 사번 등록이 차단되던 문제를, 법인구분 복합키 판정과 데이터 출처 분리로 근본 해결.</p>
+    <div class="tag">ABAP · ALV · 마스터 데이터 정합성</div>
+  </a>
+
+  <div class="card soon">
+    <div class="no">02</div>
+    <h3>3사 ERP 통합구축 — 공통모듈 AS-IS 분석</h3>
+    <p>준비 중</p>
+    <div class="tag">Process Innovation · AS-IS / TO-BE</div>
+  </div>
+
+  <footer>
+    ※ 사내 보안정책에 따라 프로그램ID, 테이블명, 함수명 등 오브젝트명은 표기하지 않았습니다.<br>
+    ※ 모든 화면은 재구성 목업이며, 데이터는 가상의 값입니다.
+  </footer>
+
+</div>
+</body>
+</html>
