@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NEW 사원마스터 — 해외주재원 겸직사번 결함 해결</title>
+<style>
+  :root{
+    --bg:#0e1117;
+    --panel:#161b26;
+    --line:#2a3242;
+    --txt:#dbe2ee;
+    --dim:#7c8798;
+    --key:#5aa9ff;
+    --warn:#e05a5a;
+    --ok:#3fbf7f;
+    --mono:'D2Coding','Consolas','Menlo',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--txt);
+    font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif;
+    line-height:1.65;padding:48px 24px;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:40px}
+  .tags{font-family:var(--mono);font-size:11px;color:var(--key);letter-spacing:.08em;margin-bottom:14px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--dim);font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px;font-size:13px}
+  .meta div span{color:var(--dim);display:block;font-size:11px;letter-spacing:.06em;margin-bottom:3px}
+
+  section{margin-bottom:38px}
+  h2{font-size:13px;letter-spacing:.12em;color:var(--key);font-family:var(--mono);
+     margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{font-size:14.5px;margin-bottom:10px}
+  .dim{color:var(--dim)}
+
+  ul{list-style:none;font-size:14.5px}
+  li{padding:7px 0 7px 18px;position:relative}
+  li:before{content:'';position:absolute;left:0;top:16px;width:6px;height:1px;background:var(--key)}
+  code{font-family:var(--mono);background:#1d2430;padding:1px 6px;border-radius:3px;
+       font-size:12.5px;color:#a8c7f0}
+
+  /* ALV 목업 */
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar{background:#1d2430;padding:9px 14px;font-family:var(--mono);font-size:12px;
+       color:var(--dim);border-bottom:1px solid var(--line)}
+  .sel{padding:14px;border-bottom:1px solid var(--line);display:flex;gap:26px;flex-wrap:wrap;
+       font-family:var(--mono);font-size:12px}
+  .sel b{color:var(--dim);font-weight:400;margin-right:8px}
+  .sel i{font-style:normal;background:#0e1117;border:1px solid var(--line);
+         padding:3px 10px;border-radius:3px;display:inline-block;min-width:96px}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+  th{background:#1d2430;color:var(--dim);text-align:left;padding:9px 12px;
+     font-weight:400;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid #202838}
+  tr:last-child td{border-bottom:none}
+  .hl{background:rgba(90,169,255,.07)}
+  .msg{padding:11px 14px;font-family:var(--mono);font-size:12.5px}
+  .msg.err{background:rgba(224,90,90,.1);color:var(--warn);border-top:1px solid rgba(224,90,90,.25)}
+  .msg.ok{background:rgba(63,191,127,.09);color:var(--ok);border-top:1px solid rgba(63,191,127,.25)}
+  .cap{font-size:12px;color:var(--dim);margin-top:8px}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;margin-bottom:8px}
+  .label.a{color:var(--warn)}
+  .label.b{color:var(--ok)}
+
+  .result{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+          border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  @media(max-width:640px){.result{grid-template-columns:1fr}}
+  .result div{background:var(--panel);padding:18px}
+  .result strong{display:block;font-size:19px;color:var(--key);margin-bottom:4px}
+  .result span{font-size:12.5px;color:var(--dim)}
+
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+         font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#7c8798;text-decoration:none;display:inline-block;margin-bottom:24px">&larr; 목록으로</a>
+
+<header>
+  <div class="tags">[ SAP ABAP ] [ HANA 1709 ] [ SAP GUI 770 ] [ HR / Z-CUSTOM ]</div>
+  <h1>해외주재원 겸직사번 결함 해결</h1>
+  <div class="sub">NEW 사원마스터 재구축 프로젝트 — 마스터 데이터 정합성 개선</div>
+  <div class="meta">
+    <div><span>기간</span>2025.12 – 2026.06</div>
+    <div><span>역할</span>ABAP 개발 담당 (분석·설계 참여)</div>
+    <div><span>대상</span>사원마스터 생성 및 조회 프로그램</div>
+    <div><span>연동</span>HR 마스터, 레거시 I/F</div>
+  </div>
+</header>
+
+<section>
+  <h2>01 &nbsp;PROBLEM</h2>
+  <p>해외주재원은 국내 본사와 해외법인에 <b>각각의 사번을 동시에 보유</b>한다. 그러나 레거시 사원마스터는 사번을 단일 식별자로 가정해, 동일 인물의 두 사번을 <b>중복 데이터로 판정</b>했다.</p>
+  <ul>
+    <li>겸직 사번 등록 시 중복 검증에 걸려 저장이 차단됨</li>
+    <li>해외법인 사번은 국내 HR 마스터에 존재하지 않아 조회 자체가 불가</li>
+    <li>담당자가 DB를 직접 수정해 우회 → 데이터 정합성 훼손 및 이력 추적 불가</li>
+  </ul>
+</section>
+
+<section>
+  <h2>02 &nbsp;ROOT CAUSE</h2>
+  <p>증상은 “중복 오류”였지만, 원인은 <b>식별자 설계</b>에 있었다.</p>
+  <ul>
+    <li><b>단일키 구조</b> — 중복 검증(Concurrent Validation)이 <code>사번</code> 단독으로 동작. 법인이 달라도 동일 사번으로 인식</li>
+    <li><b>출처 미구분</b> — HR 연동 데이터와 수기 등록 데이터를 구분하는 플래그가 없어, 해외법인 사번이 HR 재동기화 시 덮어써짐</li>
+  </ul>
+</section>
+
+<section>
+  <h2>03 &nbsp;SOLUTION</h2>
+  <ul>
+    <li><b>복합키 판정</b> — 중복 검증 기준을 <code>법인구분 + 사번</code> 조합으로 전환. 법인이 다르면 정상 등록 허용</li>
+    <li><b>출처 플래그 도입</b> — <code>FROM_HR</code> 필드로 HR 연동 건과 해외법인 수기 등록 건을 분리. 재동기화 시 덮어쓰기 차단</li>
+    <li><b>법인별 분기</b> — 해외법인 선택 시 HR 조회 버튼을 비활성화하고 전용 등록 경로로 유도</li>
+    <li><b>퇴직자 제외</b> — HR 조회 함수를 수정해 재직자만 반환, 퇴직 사번의 재등록 가능성 차단</li>
+  </ul>
+</section>
+
+<section>
+  <h2>04 &nbsp;SCREEN — AS-IS / TO-BE</h2>
+  <div class="split">
+    <div>
+      <div class="label a">AS-IS &nbsp;/&nbsp; 겸직 사번 저장 차단</div>
+      <div class="screen">
+        <div class="bar">사원마스터 생성 및 조회 · SAP</div>
+        <table>
+          <tr><th>사번</th><th>성명</th><th>법인</th><th>재직</th></tr>
+          <tr><td>A123456</td><td>홍길동</td><td>본사</td><td>재직</td></tr>
+          <tr class="hl"><td>C900012</td><td>홍길동</td><td>중국</td><td>재직</td></tr>
+        </table>
+        <div class="msg err">E001 &nbsp;이미 등록된 사원입니다. 저장할 수 없습니다.</div>
+      </div>
+      <div class="cap">동일 인물의 해외법인 사번이 중복으로 판정됨</div>
+    </div>
+
+    <div>
+      <div class="label b">TO-BE &nbsp;/&nbsp; 법인구분 기준 정상 등록</div>
+      <div class="screen">
+        <div class="bar">사원마스터 생성 및 조회 · SAP</div>
+        <table>
+          <tr><th>사번</th><th>성명</th><th>법인</th><th>재직</th><th>FROM_HR</th></tr>
+          <tr><td>A123456</td><td>홍길동</td><td>본사</td><td>재직</td><td>X</td></tr>
+          <tr class="hl"><td>C900012</td><td>홍길동</td><td>중국</td><td>재직</td><td>&nbsp;</td></tr>
+        </table>
+        <div class="msg ok">S000 &nbsp;저장되었습니다. (법인구분 + 사번 기준 검증)</div>
+      </div>
+      <div class="cap">겸직 사번이 별도 레코드로 공존, HR 연동 여부는 FROM_HR로 구분</div>
+    </div>
+  </div>
+
+  <div style="margin-top:22px">
+    <div class="label" style="color:var(--dim)">SELECTION SCREEN</div>
+    <div class="screen">
+      <div class="sel">
+        <div><b>사번</b><i>A123456</i></div>
+        <div><b>법인구분</b><i>본사 / 해외</i></div>
+        <div><b>재직여부</b><i>1 (재직)</i></div>
+        <div><b>부서코드</b><i></i></div>
+      </div>
+    </div>
+    <div class="cap">법인구분을 조회 조건으로 추가해 겸직 사번의 개별 조회가 가능해짐</div>
+  </div>
+</section>
+
+<section>
+  <h2>05 &nbsp;RESULT</h2>
+  <div class="result">
+    <div><strong>등록 차단 해소</strong><span>겸직 사번 DB 직접 수정 우회 제거</span></div>
+    <div><strong>정합성 확보</strong><span>HR 재동기화 시 덮어쓰기 차단</span></div>
+    <div><strong>코드 60% 감축</strong><span>레거시 대비 (프로그램 전체 기준)</span></div>
+  </div>
+</section>
+
+<footer>
+  ※ 사내 보안정책에 따라 프로그램ID, 테이블명, 함수명 등 오브젝트명은 표기하지 않았습니다.<br>
+  ※ 화면은 실제 데이터가 아닌 재구성 목업이며, 사원 정보는 가상의 값입니다.<br>
+  NEW 사원마스터 / SAP ABAP · HANA 1709 · SAP GUI 770 / 2025.12 – 2026.06
+</footer>
+
+</div>
+</body>
+</html>
