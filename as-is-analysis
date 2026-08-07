@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>3사 ERP 통합구축 — 공통모듈(SP) AS-IS 분석</title>
+<style>
+  :root{
+    --bg:#0e1117;
+    --panel:#161b26;
+    --line:#2a3242;
+    --txt:#dbe2ee;
+    --dim:#7c8798;
+    --key:#5aa9ff;
+    --warn:#e05a5a;
+    --ok:#3fbf7f;
+    --amber:#e0b05a;
+    --mono:'D2Coding','Consolas','Menlo',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--txt);
+    font-family:'Pretendard','Malgun Gothic',-apple-system,sans-serif;
+    line-height:1.65;padding:48px 24px;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:40px}
+  .tags{font-family:var(--mono);font-size:11px;color:var(--key);letter-spacing:.08em;margin-bottom:14px}
+  h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--dim);font-size:14px}
+  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:20px;font-size:13px}
+  .meta div span{color:var(--dim);display:block;font-size:11px;letter-spacing:.06em;margin-bottom:3px}
+
+  section{margin-bottom:38px}
+  h2{font-size:13px;letter-spacing:.12em;color:var(--key);font-family:var(--mono);
+     margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{font-size:14.5px;margin-bottom:10px}
+  .dim{color:var(--dim)}
+
+  ul{list-style:none;font-size:14.5px}
+  li{padding:7px 0 7px 18px;position:relative}
+  li:before{content:'';position:absolute;left:0;top:16px;width:6px;height:1px;background:var(--key)}
+  code{font-family:var(--mono);background:#1d2430;padding:1px 6px;border-radius:3px;
+       font-size:12.5px;color:#a8c7f0}
+
+  /* 화면 목업 */
+  .screen{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+  .bar{background:#1d2430;padding:9px 14px;font-family:var(--mono);font-size:12px;
+       color:var(--dim);border-bottom:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12.5px}
+  th{background:#1d2430;color:var(--dim);text-align:left;padding:9px 12px;
+     font-weight:400;letter-spacing:.04em;border-bottom:1px solid var(--line)}
+  td{padding:9px 12px;border-bottom:1px solid #202838}
+  tr:last-child td{border-bottom:none}
+  .hl{background:rgba(90,169,255,.07)}
+  .cap{font-size:12px;color:var(--dim);margin-top:8px}
+
+  /* 3사 비교 카드 */
+  .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  @media(max-width:760px){.tri{grid-template-columns:1fr}}
+  .tri > div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+  .tri b{display:block;font-family:var(--mono);font-size:12px;color:var(--key);
+         letter-spacing:.08em;margin-bottom:10px}
+  .tri li{font-size:13px;padding:4px 0 4px 14px}
+  .tri li:before{top:13px;width:5px}
+
+  /* 프로세스 플로우 */
+  .flow{display:flex;align-items:stretch;gap:0;margin-top:6px;flex-wrap:wrap}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+        padding:14px 16px;flex:1;min-width:150px}
+  .step b{display:block;font-family:var(--mono);font-size:11px;color:var(--key);
+          letter-spacing:.08em;margin-bottom:6px}
+  .step p{font-size:12.5px;color:var(--dim);margin:0}
+  .arrow{display:flex;align-items:center;padding:0 8px;color:var(--dim);
+         font-family:var(--mono);font-size:14px}
+  @media(max-width:760px){
+    .flow{flex-direction:column}
+    .arrow{justify-content:center;padding:2px 0;transform:rotate(90deg)}
+  }
+
+  /* 분류 뱃지 */
+  .bdg{font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:3px;letter-spacing:.05em}
+  .bdg.fio{background:rgba(90,169,255,.12);color:var(--key)}
+  .bdg.erp{background:rgba(63,191,127,.12);color:var(--ok)}
+  .bdg.leg{background:rgba(224,176,90,.12);color:var(--amber)}
+
+  .result{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+          border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  @media(max-width:640px){.result{grid-template-columns:1fr}}
+  .result div{background:var(--panel);padding:18px}
+  .result strong{display:block;font-size:19px;color:var(--key);margin-bottom:4px}
+  .result span{font-size:12.5px;color:var(--dim)}
+
+  footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+         font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<a href="index.html" style="font-family:'D2Coding',Consolas,monospace;font-size:12px;color:#7c8798;text-decoration:none;display:inline-block;margin-bottom:24px">&larr; 목록으로</a>
+
+<header>
+  <div class="tags">[ PROCESS INNOVATION ] [ S/4HANA 전환 ] [ SP / 공통모듈 ] [ AS-IS 분석 ]</div>
+  <h1>3사 ERP 통합구축 — 공통모듈(SP) AS-IS 분석</h1>
+  <div class="sub">건설기계 3사 S/4HANA 통합구축 프로젝트 — 공통모듈 PI(Process Innovator) 수행</div>
+  <div class="meta">
+    <div><span>기간</span>2026.03 – 진행 중 (Go-Live 2027.09 목표)</div>
+    <div><span>역할</span>공통모듈(SP) PI — AS-IS 분석·프로세스 정의</div>
+    <div><span>범위</span>기준정보 · 전자결재 · 권한관리 · 포털 연계</div>
+    <div><span>대상</span>3개사 (지주 및 계열 2개사)</div>
+  </div>
+</header>
+
+<section>
+  <h2>01 &nbsp;CONTEXT</h2>
+  <p>계열 3사가 각자 운영하던 ERP를 <b>단일 S/4HANA 시스템으로 통합</b>하는 프로젝트. 공통모듈(SP)은 특정 업무 영역이 아닌, 전 모듈이 공유하는 <b>기반 프로세스</b>를 담당한다 — 기준정보(마스터 데이터), 전자결재 연동, 권한관리, 포털(GIS) 메뉴 체계.</p>
+  <p>공통모듈 PI의 첫 과제는 <b>3사가 "같은 이름의 프로세스"를 실제로는 얼마나 다르게 운영하고 있는지</b>를 문서로 드러내는 것이었다. 차이가 문서화되지 않으면 TO-BE 설계 단계에서 각사의 암묵적 관행이 충돌한다.</p>
+</section>
+
+<section>
+  <h2>02 &nbsp;SCOPE — 공통모듈이 다루는 것</h2>
+  <ul>
+    <li><b>기준정보</b> — 사원·조직·거래처(BP) 등 전사 마스터 데이터의 생성·변경·배포 프로세스</li>
+    <li><b>전자결재 연동</b> — SAP 내 승인 요청이 그룹웨어 결재 시스템과 주고받는 워크플로우 (결재선 생성 · 상신 · 승인/반려 회신)</li>
+    <li><b>권한관리</b> — 권한 신청·승인·부여 프로세스와 ITGC 감사 대응 체계</li>
+    <li><b>포털(GIS) 메뉴 체계</b> — 사용자가 업무 화면에 진입하는 메뉴 구조 전체 (Fiori · SAP ERP · Legacy 혼재)</li>
+  </ul>
+</section>
+
+<section>
+  <h2>03 &nbsp;APPROACH — 조사 방법</h2>
+  <div class="flow">
+    <div class="step"><b>STEP 1 · 인벤토리</b><p>포털 메뉴 전수 조사 — 화면 단위(L5)까지 계층 분해</p></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>STEP 2 · 분류</b><p>각 화면을 Fiori / SAP ERP / Legacy로 기술 분류</p></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>STEP 3 · 프로세스 정의</b><p>공통 프로세스별 AS-IS 흐름을 정의서로 문서화</p></div>
+    <div class="arrow">&rarr;</div>
+    <div class="step"><b>STEP 4 · 3사 비교</b><p>동일 프로세스의 사별 차이점(Gap) 식별</p></div>
+  </div>
+  <p style="margin-top:16px">단순 화면 캡처 나열이 아니라, <b>메뉴 계층(L1–L5) 표준 템플릿</b>을 만들어 3사가 같은 기준으로 비교되도록 했다. 화면 하나하나에 기술 스택 분류를 붙여, TO-BE에서 <b>무엇을 Fiori로 전환하고 무엇을 폐기할지</b> 판단할 수 있는 기초 데이터를 확보했다.</p>
+</section>
+
+<section>
+  <h2>04 &nbsp;DELIVERABLE — 메뉴 계층 인벤토리 (발췌 목업)</h2>
+  <div class="screen">
+    <div class="bar">공통모듈 AS-IS 메뉴 인벤토리 · L1–L5 계층 분해</div>
+    <table>
+      <tr><th>L1</th><th>L2</th><th>L3</th><th>L5 (화면)</th><th>기술 분류</th><th>TO-BE 판단</th></tr>
+      <tr><td>공통</td><td>기준정보</td><td>사원마스터</td><td>사원 생성/조회</td><td><span class="bdg erp">SAP ERP</span></td><td>S/4 표준+CBO 전환</td></tr>
+      <tr class="hl"><td>공통</td><td>기준정보</td><td>거래처(BP)</td><td>BP 자동생성 모니터</td><td><span class="bdg erp">SAP ERP</span></td><td>S/4 BP 통합 대상</td></tr>
+      <tr><td>공통</td><td>전자결재</td><td>승인함</td><td>결재 진행 현황</td><td><span class="bdg leg">Legacy</span></td><td>그룹웨어 I/F 재설계</td></tr>
+      <tr><td>공통</td><td>권한관리</td><td>권한신청</td><td>권한 신청/승인</td><td><span class="bdg fio">Fiori</span></td><td>유지 (개선)</td></tr>
+      <tr><td>공통</td><td>포털</td><td>공지/게시</td><td>사내 공지 게시판</td><td><span class="bdg leg">Legacy</span></td><td>폐기 검토</td></tr>
+    </table>
+  </div>
+  <div class="cap">실제 산출물은 3사 전체 메뉴를 L1–L5 계층으로 분해한 Excel 인벤토리. 위는 구조를 보여주기 위한 재구성 목업이다.</div>
+</section>
+
+<section>
+  <h2>05 &nbsp;FINDINGS — 3사 프로세스 Gap (예시)</h2>
+  <p>같은 "전자결재 연동"이라도 3사의 실제 동작은 달랐다. 대표적으로 <b>결재선 변경 처리</b>:</p>
+  <div class="tri">
+    <div>
+      <b>A사 (지주)</b>
+      <ul>
+        <li>결재 중간에 승인자 추가 가능</li>
+        <li>추가 시 결재 순번 재정렬 필요</li>
+        <li>SAP↔그룹웨어 순번 불일치 리스크</li>
+      </ul>
+    </div>
+    <div>
+      <b>B사</b>
+      <ul>
+        <li>상신 후 결재선 변경 불가</li>
+        <li>반려 후 재상신으로만 처리</li>
+        <li>이력은 단순하나 리드타임 증가</li>
+      </ul>
+    </div>
+    <div>
+      <b>C사</b>
+      <ul>
+        <li>일부 문서유형만 변경 허용</li>
+        <li>문서유형별 예외 로직 산재</li>
+        <li>유지보수 복잡도 최고</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:16px" class="dim">이런 Gap이 기준정보 배포 주기, BP 생성 승인 단계, 권한 부여 절차 등 공통 프로세스 전반에서 반복적으로 발견됐다. AS-IS 문서의 핵심 가치는 <b>"통합하면 어디서 충돌하는가"를 설계 전에 보이게 만든 것</b>이다.</p>
+</section>
+
+<section>
+  <h2>06 &nbsp;TO-BE 방향 (설계 단계 인풋)</h2>
+  <ul>
+    <li><b>기준정보 단일화</b> — 3사 각자 관리하던 사원·BP 마스터를 단일 거버넌스로 통합, 생성·배포 프로세스 표준화</li>
+    <li><b>전자결재 표준 패턴</b> — 결재선 변경 정책을 3사 공통 규칙으로 통일, SAP↔그룹웨어 순번 동기화 방식 재설계</li>
+    <li><b>기술 스택 정리</b> — Legacy 화면은 Fiori 전환 / 유지 / 폐기 3분류로 판정, 전환 우선순위 부여</li>
+    <li><b>권한 체계 통합</b> — 3사 상이한 권한 신청 절차를 단일 프로세스로, ITGC 감사 요건을 설계 단계부터 반영</li>
+  </ul>
+</section>
+
+<section>
+  <h2>07 &nbsp;WHY IT MATTERS</h2>
+  <div class="result">
+    <div><strong>비교 가능한 문서</strong><span>3사가 동일 템플릿(L1–L5)으로 정렬되어 Gap이 표로 드러남</span></div>
+    <div><strong>운영 경험 기반</strong><span>운영자로서 직접 다룬 프로세스를 PI 관점으로 재정의</span></div>
+    <div><strong>설계 리스크 선제 식별</strong><span>통합 시 충돌 지점을 TO-BE 착수 전에 문서화</span></div>
+  </div>
+</section>
+
+<footer>
+  ※ 사내 보안정책에 따라 회사명, 프로그램ID, 테이블명 등 식별 가능한 오브젝트명은 표기하지 않았습니다.<br>
+  ※ 모든 표와 화면은 재구성 목업이며, 데이터는 가상의 값입니다. 3사는 A/B/C사로 익명화했습니다.<br>
+  3사 ERP 통합구축 / 공통모듈(SP) PI · AS-IS 분석 / 2026.03 – 진행 중
+</footer>
+
+</div>
+</body>
+</html>
